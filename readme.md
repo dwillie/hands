@@ -2,64 +2,28 @@
 
 Real-time 3D hand tracking and gesture recognition using Python, MediaPipe, and webcam. Provides accurate finger skeleton data, calibrated depth coordinates, gesture detection, and comprehensive APIs for integration.
 
-## ✨ Features
-
-### 🤲 Hand Tracking
-
-- **Real-time 3D hand detection** using MediaPipe and webcam
+- **Real-time '3D' hand detection** using MediaPipe and webcam
 - **Multi-hand support** - tracks up to 2 hands simultaneously
 - **21 landmark points** per hand with XYZ coordinates
 - **Bone length analysis** - gesture-resistant depth calculation
-- **High accuracy** - optimized camera settings for best detection
-
-### 📏 Depth Calibration
-
-- **Smart Z-axis calibration** based on hand scale (bone lengths)
-- **Dynamic calibration** - automatically learns depth range as you use it
-- **Manual calibration** - set near/far distances with simple keypresses
-- **Gesture-independent** - fist, open palm, pointing don't affect depth readings
-- **Occlusion-resistant** - ignores unreliable measurements
-
-### 🤘 Gesture Recognition
-
+- **Z-axis calibration** based on hand scale (bone lengths)
+- **Dynamic calibration** - adapts depth range as you use it
+- **Gesture-independent** - accounts for hand pose in depth readings
 - **11+ gesture patterns** including fist, peace sign, thumbs up, rock on
 - **Real-time detection** with instant visual feedback
 - **Finger extension data** - raw [1,0,1,0,1] arrays exposed
-- **Extensible system** - easily add custom gestures
 - **Pattern-based matching** - simple array comparisons
-
-### 🌐 APIs & Streaming
-
 - **WebSocket streaming** - real-time data push on `ws://localhost:8765`
 - **HTTP REST API** - pull data on demand via `http://localhost:8000`
 - **JSON export** - save hand data with coordinates and gestures
 - **Multi-client support** - broadcast to multiple WebSocket connections
 
-### 🎨 Visual Interface
-
-- **Live video feed** with hand skeleton overlay
-- **Gesture labels** - shows detected gesture names in real-time
-- **Coordinate display** - XYZ positions and finger patterns
-- **Calibration status** - visual feedback for depth setup
-- **Color-coded feedback** - different colors for recognized vs unknown gestures
-
-## 🚀 Quick Start
-
 ### Installation
 
 ```bash
-# Clone the repository
-git clone <your-repo-url>
-cd finger-track
-
 # Create and activate conda environment
 conda env create -f environment.yml
 conda activate finger-track
-```
-
-### Run the Application
-
-```bash
 python main.py
 ```
 
@@ -70,22 +34,18 @@ The application will:
 3. **Start HTTP API server** on port 8000
 4. **Open camera window** with real-time hand tracking
 
-## 🎮 Controls
-
 ### Keyboard Controls
 
-- **`Q`** - Quit the application
-- **`N`** - Manually calibrate NEAR distance (hands close to camera)
-- **`F`** - Manually calibrate FAR distance (hands far from camera)  
-- **`D`** - Toggle dynamic calibration (auto min/max tracking)
-- **`E`** - Export current hand data to JSON file
+- **Q/Esc** - Quit the application
+- **N** - Manually calibrate NEAR distance (hands close to camera)
+- **F** - Manually calibrate FAR distance (hands far from camera)  
+- **D** - Toggle dynamic calibration (auto min/max tracking)
+- **E** - Export current hand data to JSON file
 
 ### Window Controls
 
 - **Click X** - Close window and exit application
 - **Dynamic calibration** - ON by default, automatically learns your depth range
-
-## 📊 Data Format
 
 ### Hand Data Structure
 
@@ -119,7 +79,7 @@ The application will:
 - **Values**: `1` = extended, `0` = folded
 - **Example**: `[0, 1, 1, 0, 0]` = Peace Sign (index + middle up)
 
-## 🤘 Supported Gestures
+### Some of the simple gestures
 
 | Gesture | Pattern | Description |
 |---------|---------|-------------|
@@ -132,10 +92,10 @@ The application will:
 | Gun | `[1, 1, 0, 0, 0]` | Thumb + index up |
 | Three | `[0, 1, 1, 1, 0]` | Three fingers up |
 | Four | `[0, 1, 1, 1, 1]` | Four fingers up |
-| Rock On | `[1, 0, 0, 0, 1]` | Thumb + pinky up 🤘 |
+| Rock On | `[1, 0, 0, 0, 1]` | Thumb + pinky up 🤙 |
 | I Love You | `[1, 1, 0, 0, 1]` | ASL "I Love You" 🤟 |
 
-## 🌐 API Reference
+Also supports more complex gestures based on finger bone proximities with the `PinchGesture` `GestureDetector`s.
 
 ### WebSocket API
 
@@ -163,26 +123,6 @@ GET http://localhost:8000/hands
 POST http://localhost:8000/export
 ```
 
-## 🔧 Configuration
-
-### Camera Settings
-
-The application automatically:
-
-- **Scans available cameras** and selects the best one
-- **Sets optimal resolution** (1280x720 or highest available)
-- **Configures camera properties** for hand tracking:
-  - Auto exposure for lighting adaptation
-  - Increased brightness and contrast
-  - Autofocus enabled
-  - Minimum zoom for maximum field of view
-
-### Depth Calibration
-
-- **Dynamic calibration** (default) - automatically learns depth range
-- **Manual calibration** - use `N` and `F` keys to set specific distances
-- **Bone length based** - uses total finger bone lengths for consistent depth
-
 ### Adding Custom Gestures
 
 Add new gestures to the `GESTURE_PATTERNS` dictionary in `main.py`:
@@ -193,8 +133,6 @@ GESTURE_PATTERNS = {
     "Custom Gesture": [1, 0, 1, 0, 1],  # thumb + middle + pinky
 }
 ```
-
-## 🛠️ Development
 
 ### Code Formatting
 
@@ -213,70 +151,3 @@ make lint
 # Install development dependencies
 make install-dev
 ```
-
-### Project Structure
-
-```
-finger-track/
-├── main.py                 # Main application
-├── environment.yml         # Conda dependencies
-├── pyproject.toml         # Black/isort configuration
-├── .pre-commit-config.yaml # Git hooks
-├── Makefile               # Development commands
-└── README.md              # This file
-```
-
-## 📋 Requirements
-
-### Hardware
-
-- **Webcam** (built-in or USB)
-- **Python 3.9+**
-- **macOS/Linux/Windows** (tested on macOS)
-
-### Software Dependencies
-
-- **MediaPipe** - Hand tracking ML model
-- **OpenCV** - Camera and image processing
-- **NumPy** - Mathematical operations
-- **FastAPI** - HTTP API server
-- **WebSockets** - Real-time streaming
-- **Black/isort** - Code formatting (development)
-
-## 🔍 Troubleshooting
-
-### Camera Issues
-
-- **No camera detected**: Check camera permissions and connections
-- **Poor detection**: Ensure good lighting and camera is clean
-- **Low FPS**: Try lower resolution or close other camera applications
-
-### Calibration Issues
-
-- **Inaccurate depth**: Recalibrate with `N` and `F` keys
-- **Gestures not detected**: Ensure all fingers are visible to camera
-- **Depth jumping**: Enable dynamic calibration with `D` key
-
-### Network Issues
-
-- **WebSocket connection fails**: Check if port 8765 is available
-- **HTTP API not accessible**: Check if port 8000 is available
-- **Firewall blocking**: Allow Python through firewall
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Run `make format` and `make lint`
-5. Submit a pull request
-
-## 📄 License
-
-This project is open source. Feel free to use, modify, and distribute.
-
-## 🙏 Acknowledgments
-
-- **MediaPipe** team for excellent hand tracking models
-- **OpenCV** community for computer vision tools
-- **FastAPI** for the amazing web framework
